@@ -1,0 +1,51 @@
+repeat task.wait() until game:IsLoaded()
+local key = readfile("aotr_Key")
+getgenv().VenozChicken = {
+    -- ===== ปรับได้ =====
+    Slot                   = "A",                -- สล็อต A/B/C
+    Freedom                = false,              -- เล่นด่าน Freedom (ต้อง P3+)
+    PrestigeTarget         = 5,                  -- จุติถึง P ไหน
+    GoldReq                = {0, 0, 0, 0, 800},  -- ทองก่อนจุติ (ล้าน) ช่อง 1-5 = P0-P4
+    PrestigeBoost          = "Gold Boost",       -- บูสต์ตอนจุติ: "Gold Boost" / "Luck Boost" / "Exp Boost"
+    LobbyQuests            = true,               -- 📜 รับเควส/achievement หน้า lobby (ได้เพชร)
+    AutoThunderSpearQuest  = true,               -- ทำเควสหอก
+    TSQuest                = true,               -- ต้องเปิดคู่กัน ไม่งั้นเควสหอกโดนปิด
+    ThunderSpearAtPrestige = 4,                  -- ทำหอกตอน P ไหน
+    RejoinLog              = true,               -- ส่ง log
+
+    Modifiers = {"No Perks", "No Skills", "No Memories", "Nightmare", "Oddball",
+                 "Injury Prone", "Chronic Injuries", "Fog", "Glass Cannon",
+                 "Time Trial", "Fatigue", "Evolution"},
+
+    -- 🚀 Boost (ซื้อด้วยเพชร) — ไม่เอา Luck
+    --    จุติที่ GoldReq > 0 (ตอนนี้ = P4) ซื้อแค่ Gold ไม่ซื้อ XP
+    BoostTypes         = {"XP", "Gold"},
+    MinGemsToBuyBoosts = 4499,    -- เพชรขั้นต่ำ
+
+    -- 💉 ขายเซรั่ม: "Attack", "Armored", "Female", "Colossal", "Beast"
+    SellSerums = {"Attack", "Armored", "Female", "Colossal"},
+
+    -- 🃏 เพิร์ค
+    UsePerks         = false,      -- ไม่ใช้เพิร์ค → ขายทุกระดับทันที (รวม Mythic/Divine)
+    SellPerkRarity   = {"Common", "Rare", "Epic", "Legendary"},  -- ระดับที่ขาย
+    EquipPerkRarity  = "Mythic",   -- ใส่ระดับนี้ขึ้นไป
+    EnhancePerks     = false,      -- อัพเพิร์คจนตัน
+    AutoCraftDivine  = false,      -- คราฟ Divine
+    CraftFragments   = {"Offense Fragment", "Body Fragment"},
+    AutoClaimRewards = true,       -- รับรางวัล/เควส/BP
+
+    -- 🖥️ CPU
+    FPS         = 15,
+    LowGraphic  = true,
+    AntiLag     = true,
+    Disable3D   = true,    -- จอขาว
+    DisableChat = true,
+    LoadTimeout = 30,
+
+    -- ===== ห้ามแก้ =====
+    Enabled = false, HitCap = 50, ForceChapel = false,
+    AutoQuest = true, AutoAchieve = true, AutoSkills = true,
+}
+
+script_key = "hamsterdiwa-bZXAchTm2r1ruzC62wjBlDW2"
+loadstring(game:HttpGet("https://hamsterdiwa.com/loader/aotr"))()
