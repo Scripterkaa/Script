@@ -1,5 +1,5 @@
 repeat task.wait() until game:IsLoaded()
-local key = readfile("aotr_Key")
+
 getgenv().VenozChicken = {
     -- ===== ปรับได้ =====
     Slot                   = "A",                -- สล็อต A/B/C
@@ -47,5 +47,5 @@ getgenv().VenozChicken = {
     AutoQuest = true, AutoAchieve = true, AutoSkills = true,
 }
 
-script_key = "hamsterdiwa-bZXAchTm2r1ruzC62wjBlDW2"
+script_key = getgenv().key;
 loadstring(game:HttpGet("https://hamsterdiwa.com/loader/aotr"))()
