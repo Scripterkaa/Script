@@ -1,6 +1,6 @@
 {
-    "version":  "1.0.6",
+    "version":  "1.0.7",
     "url":  "Rejoiner.exe",
-    "sha256":  "0C52C3C82E4D7E7336A7CC3F4122D4FF2F3209125CB039507A7B05D53591A6FC",
-    "notes":  "1.0.6: lower Roblox CPU. Fixed a bug that stopped Windows from slowing down background Roblox windows. New defaults: FPS 30 and lowest graphics, written to Roblox\u0027s own settings file. New options: mute audio, turn off 3D (via the Lua client). Core limit now reads the real CPU layout (Hyper-Threading, 2-socket Xeon, more than 64 threads). New \"use recommended values\" button."
+    "sha256":  "DB5A5D98D649C14A62909567134588DAABC6409E77A5E62BA45E24DE27D1344E",
+    "notes":  "1.0.7: much lower Roblox CPU per window. Windows now minimize 30 s after joining, like Horst; a minimized Roblox stops drawing frames. Lowest graphics now also writes low-spec FFlags (textures, shadows, lighting, grass, AA), like MasterP."
 }
