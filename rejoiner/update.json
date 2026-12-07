@@ -1,6 +1,6 @@
 {
-    "version":  "1.0.4",
+    "version":  "1.0.5",
     "url":  "Rejoiner.exe",
-    "sha256":  "A28B30DCFF5926421AEC07CDEF61A13943144CC8FDEE7657BB5A6C0C4B3A0BA3",
-    "notes":  "Fewer Roblox API calls: no duplicate cookie check at launch, server list cached 2 min, share links 24h, Roblox version API hourly, presence every 180s (fallback only), universe/user id read from Roblox logs. New \u0027API/hour\u0027 counter."
+    "sha256":  "66DA7D433EFF0B21F887EAABDE07D0FC4390FD4A201C8E3097D8DC4FA3F03720",
+    "notes":  "New: limit cores per Roblox window (CPU affinity, like MasterP) - Settings \u003e Performance. Windows are spread evenly over core groups, core 0 kept free for Windows/Rejoiner."
 }
