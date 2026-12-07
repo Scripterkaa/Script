@@ -1,6 +1,6 @@
 {
-    "version":  "1.0.2",
+    "version":  "1.0.3",
     "url":  "Rejoiner.exe",
-    "sha256":  "56951583DBCDDE496AEED25946113B6A9AEB3165D8235D04B72D1B70402AB9B9",
-    "notes":  "Install via cmd (curl) + default update URL = GitHub"
+    "sha256":  "59767B3461D3F51CE6B0E4B9EB3A369E0B9329DD0888F31AA41CF8F51A05DF01",
+    "notes":  "Logs: crash/hang reports (logs\\crash), full error stacks (errors-*.log), debug log option, \u0027send logs\u0027 zip button. Fix: error 285 waits for teleport before rejoining."
 }
