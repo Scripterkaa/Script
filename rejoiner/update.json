@@ -1,0 +1,6 @@
+{
+    "version":  "1.0.2",
+    "url":  "Rejoiner.exe",
+    "sha256":  "56951583DBCDDE496AEED25946113B6A9AEB3165D8235D04B72D1B70402AB9B9",
+    "notes":  "Install via cmd (curl) + default update URL = GitHub"
+}
