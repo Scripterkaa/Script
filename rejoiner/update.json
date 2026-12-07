@@ -1,6 +1,6 @@
 {
-    "version":  "1.0.5",
+    "version":  "1.0.6",
     "url":  "Rejoiner.exe",
-    "sha256":  "66DA7D433EFF0B21F887EAABDE07D0FC4390FD4A201C8E3097D8DC4FA3F03720",
-    "notes":  "New: limit cores per Roblox window (CPU affinity, like MasterP) - Settings \u003e Performance. Windows are spread evenly over core groups, core 0 kept free for Windows/Rejoiner."
+    "sha256":  "0C52C3C82E4D7E7336A7CC3F4122D4FF2F3209125CB039507A7B05D53591A6FC",
+    "notes":  "1.0.6: lower Roblox CPU. Fixed a bug that stopped Windows from slowing down background Roblox windows. New defaults: FPS 30 and lowest graphics, written to Roblox\u0027s own settings file. New options: mute audio, turn off 3D (via the Lua client). Core limit now reads the real CPU layout (Hyper-Threading, 2-socket Xeon, more than 64 threads). New \"use recommended values\" button."
 }
