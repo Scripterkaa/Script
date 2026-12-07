@@ -1,6 +1,6 @@
 {
-    "version":  "1.0.3",
+    "version":  "1.0.4",
     "url":  "Rejoiner.exe",
-    "sha256":  "59767B3461D3F51CE6B0E4B9EB3A369E0B9329DD0888F31AA41CF8F51A05DF01",
-    "notes":  "Logs: crash/hang reports (logs\\crash), full error stacks (errors-*.log), debug log option, \u0027send logs\u0027 zip button. Fix: error 285 waits for teleport before rejoining."
+    "sha256":  "A28B30DCFF5926421AEC07CDEF61A13943144CC8FDEE7657BB5A6C0C4B3A0BA3",
+    "notes":  "Fewer Roblox API calls: no duplicate cookie check at launch, server list cached 2 min, share links 24h, Roblox version API hourly, presence every 180s (fallback only), universe/user id read from Roblox logs. New \u0027API/hour\u0027 counter."
 }
