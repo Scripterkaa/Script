@@ -1,6 +1,6 @@
 {
-    "version":  "1.0.7",
+    "version":  "1.0.8",
     "url":  "Rejoiner.exe",
-    "sha256":  "DB5A5D98D649C14A62909567134588DAABC6409E77A5E62BA45E24DE27D1344E",
-    "notes":  "1.0.7: much lower Roblox CPU per window. Windows now minimize 30 s after joining, like Horst; a minimized Roblox stops drawing frames. Lowest graphics now also writes low-spec FFlags (textures, shadows, lighting, grass, AA), like MasterP."
+    "sha256":  "FC2A4A4FC926DFF3FACD6F36EFF86439182159A6AD5DA1C2BA9563AF6D6640C3",
+    "notes":  "1.0.8: fixes for PCs with more than 64 threads (2x Xeon). CPU % now counts both CPUs; before, it saw only one, showed 99%, and held windows in the queue. Each new window starts on the less busy CPU. Per-window CPU % is now correct. The diag zip lists the processes that use the most CPU."
 }
