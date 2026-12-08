@@ -76,4 +76,20 @@ getgenv().APL_CONFIG = {
 }
 
 script_key = getgenv().key;
-loadstring(game:HttpGet("https://hamsterdiwa.com/loader/apltrade"))()
+
+-- โหลดซ้ำเองถ้าเว็บ timeout (แทนการพังตั้งแต่ครั้งแรก)
+local function loadUrl(url)
+    local try = 0
+    while true do
+        try = try + 1
+        local ok, src = pcall(function() return game:HttpGet(url) end)
+        if ok and type(src) == "string" and #src > 0 then
+            local fn, err = loadstring(src)
+            if fn then return fn() end
+            src = "bad script: " .. tostring(err)
+        end
+        warn(("[loader] %s failed (try %d): %s"):format(url, try, tostring(src)))
+        task.wait(math.min(5 * try, 60) + math.random(0, 5))
+    end
+end
+loadUrl("https://hamsterdiwa.com/loader/apltrade")
