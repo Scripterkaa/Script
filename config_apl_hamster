@@ -1,0 +1,79 @@
+repeat task.wait() until game:IsLoaded()
+
+getgenv().APL_CONFIG = {
+    -- ===== เป้าหมาย =====
+    SOULKING = true,          -- สุ่มหา Soul King (false = ฟาร์มเพชรอย่างเดียว)
+    SOULKING_MORE = true,     -- ได้ Soul King แล้วสุ่มต่อ (false = ได้ตัวแรกแล้วหยุด)
+    SOULKING_AT = 50000,    -- เพชรถึงเท่านี้ค่อยเริ่มสุ่ม
+    MYTHIC_ROLL = false,      -- สุ่มเก็บมายธิค
+    MYTHIC_COUNT = 2,         -- เอามายธิคกี่ตัว
+    STARTER_ROLL = 50000,     -- ไอดีใหม่ สุ่มตู้ครั้งแรก (0 = ไม่สุ่ม)
+    ROLL_KEEP = 3000,         -- เหลือเพชรไว้อย่างน้อย
+    CODES = { "20KCCU", "SORRYRESET!", "JUSTICEFORCRYUX!", "THANKYOUCCU!", "MAINT" },
+
+    -- ===== ส่งของเข้าตัวหลัก (เทรดของ + ส่งเพชร: คนละเครื่องได้ด้วย TRADE_PASS) =====
+    TRADE_MAIN = "Diessmyhan8986",          -- ชื่อตัวหลัก (ชื่อผู้ใช้ ไม่ใช่ชื่อโชว์) ใส่เหมือนกันทุกไอดี ("" = ปิด) | หลายตัวหลัก: "ชื่อ1,ชื่อ2" ไก่แบ่งกันส่ง
+    TRADE_PASS = "261148PPAP", -- รหัสเทรดข้ามเครื่อง >= 6 ตัว ใส่เหมือนกันทุกไอดี ห้ามบอกใคร (ไม่ตั้ง = เทรดได้เฉพาะเครื่องเดียวกัน)
+    TRADE_MAIN_HOP = true,    -- ตัวหลักย้ายออกเมื่อเซิร์ฟใกล้เต็ม ไก่บินตามเอง
+    TRADE_MAIN_ROOM = 3,      -- ที่ว่างน้อยกว่านี้ = ย้าย
+    TRADE_SECRET = true,      -- ส่งตัว secret ให้ตัวหลัก
+    TRADE_GEAR = true,        -- ส่ง gear ระดับ secret ให้ตัวหลัก (ไก่ไม่ใส่เอง)
+    TRADE_GEAR_MIN = 7,       -- 7 = secret ขึ้นไป | 6 = รวม limited
+    TRADE_PET = true,         -- ส่ง pet ระดับ secret ให้ตัวหลัก (ไก่ไม่ใส่เอง)
+    TRADE_PET_MIN = 5,        -- 5 = secret ขึ้นไป | 6 = divine อย่างเดียว
+    TRADE_EGGS = false,       -- true = ไก่ไม่ฟักไข่ ส่งไข่ pet + ไข่สัตว์หางให้ตัวหลัก
+    GEM_SEND = false,         -- ส่งเพชรให้ตัวหลัก (หักภาษี 10%, ไก่ต้อง Lv 50+)
+    GEM_SEND_KEEP = 0,        -- ไก่เหลือเพชรไว้เท่านี้ (0 = ส่งหมด)
+    GEM_SEND_MIN = 1000000,     -- ส่งเมื่อมีถึงเท่านี้
+
+    -- ===== โหมดที่เล่น =====
+    STORY = true,             -- ดันด่าน Story
+    RAID = true,              -- ลง Raid
+    RAID_BOSS = "loop",        -- "gun" Gun Devil (Maw) | "golem" Siege Golem | "twin" Twin Devils | "loop" วนทุกบอส | { "gun", "twin" } วนเฉพาะที่เลือก
+    RAID_LOOP_WINS = 5,       -- โหมดวน: ชนะบอสละกี่รอบแล้วเปลี่ยน
+    RUSH = true,              -- Boss Rush ทุก 1 ชม.
+    RAMEN = true,             -- กินอาหารเพิ่มเพชร
+    TAVERN = true,            -- ส่งตัวไปภารกิจกิลด์
+    GUILD_CLAIMS = true,      -- เก็บรางวัลกิลด์
+    GUILD_BOSS = false,       -- ตีบอสกิลด์
+    FRIENDS = false,           -- ไก่แอดเพื่อนกันเอง (บัฟเพชร)
+    FRIENDS_REJOIN = false,    -- รีจอยให้เกมนับบัฟเพื่อน
+
+    -- ===== กิลด์ =====
+    GUILD = { ENABLE = true }, -- เข้ากิลด์ Hamster อัตโนมัติ
+
+    -- ===== ทีม =====
+    TEAM_FOCUS = "dps",       -- "dps" หรือ "power"
+    TEAM_COMP = { fighter = 2, tank = 1, healer = 1 },
+    TEAMUP = true,            -- ใช้คู่คอมโบ
+    AUTO_TEAM = true,         -- จัดทีมแรงสุดให้เอง
+    TEAM_GEAR = true,         -- จัดทีมโดยคิด gear ด้วย
+    AUTO_AWAKEN = true,       -- ปลุกพลังให้เอง
+    AUTO_DUPE = true,         -- ใช้ตัวซ้ำอัปดาว
+    AUTO_SCROLL = true,       -- ใช้ม้วน XP
+
+    -- ===== ของ =====
+    AUTO_GEAR = true,         -- ใส่ gear ดีสุด
+    GEAR_UPGRADE = true,      -- อัป gear ในทีม
+    GEAR_UP_KEEP = 0,         -- เหลือเพชรไว้ตอนอัป gear
+    AUTO_SELL = { common = "S", epic = "SA", legendary = "SABC", mythic = "SABCD" }, -- เกรดที่เก็บ ที่เหลือขาย
+    KEEP_PER_TYPE = 2,        -- เก็บ gear ชนิดละกี่ชิ้น
+    AUTO_PET = true,          -- ฟักไข่ + ใส่ pet
+    AUTO_CREST = true,        -- สุ่ม crest
+
+    -- ===== ประหยัดเครื่อง =====
+    PERF = {
+        NO_3D = true,         -- ปิด 3D
+        LOW_GFX = true,       -- กราฟิกต่ำสุด
+        HIDE_GUI = true,     -- true = จอเกมดำ ประหยัด CPU
+        FPS_CAP = 5,          -- ล็อก FPS
+    },
+    ANTI_AFK = true,          -- กันหลุด AFK
+    CLOSE_POPUPS = true,      -- ปิดหน้าต่างเด้ง
+    UNLOCK_PASS = true,       -- ปลดพาสหน้าจอ (ภาพอย่างเดียว)
+    HUD = true,               -- หน้าต่าง HAMSTER DIWA
+    STATUS = true,            -- ส่งสถานะให้ตัวรีจอย
+}
+
+script_key = getgenv().key;
+loadstring(game:HttpGet("https://hamsterdiwa.com/loader/apltrade"))()
